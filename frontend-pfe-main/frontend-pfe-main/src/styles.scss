@@ -1,0 +1,193 @@
+/* ================= GLOBAL RESET ================= */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  background: #f5f7fb;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ================= GLOBAL UI ================= */
+
+.card,
+.stats-card-one,
+.stats-card-two {
+  border-radius: 16px;
+  padding: 15px;
+  margin-bottom: 15px;
+  background: #ffffff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+/* Buttons */
+.btn {
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+/* menu button */
+.menu-btn {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* ================= OVERLAY ================= */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.3);
+  z-index: 998;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+  width: 250px;
+  transition: 0.3s ease;
+}
+
+/* ================= MAIN CONTENT DESKTOP ================= */
+.main-content {
+  margin-left: 250px;
+  width: calc(100% - 250px);
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+
+  /* 🔥 SIDEBAR (mobile drawer) */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 260px;
+    height: 100%;
+    background: white;
+    z-index: 999;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    box-shadow: 2px 0 15px rgba(0,0,0,0.1);
+  }
+
+  .sidebar.active {
+    transform: translateX(0);
+  }
+
+  /* 🔥 MAIN CONTENT FIX */
+  .main-content,
+  .content,
+  .page-content {
+    margin-left: 0 !important;
+    width: 100% !important;
+    padding: 12px !important;
+  }
+
+  /* 🔥 CONTAINER */
+  .container,
+  .container-fluid {
+    width: 100% !important;
+    padding: 10px !important;
+  }
+
+  /* 🔥 HEADER */
+  .main-content-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .main-content-header h1 {
+    font-size: 18px !important;
+    margin: 0;
+  }
+
+  .breadcrumb {
+    font-size: 12px;
+  }
+
+  /* 🔥 CARDS */
+  .card {
+    width: 100% !important;
+  }
+
+  /* 🔥 GRID */
+  .row {
+    display: block !important;
+    margin: 0 !important;
+  }
+
+  .col,
+  .col-lg-3,
+  .col-lg-4,
+  .col-lg-6 {
+    width: 100% !important;
+    padding: 0 !important;
+  }
+
+  /* 🔥 BUTTONS */
+  .btn {
+    width: 100%;
+  }
+}
+
+/* ================= FINAL FIX ================= */
+
+/* images */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* tables */
+.table-responsive {
+  overflow-x: auto;
+}
+
+/* ================= PROFILE ================= */
+
+/* 🔥 PROFILE CARD */
+.profile-card {
+  text-align: center;
+  padding: 25px;
+  margin-top: 20px;
+  border-radius: 16px;
+  background: linear-gradient(to bottom, #eef1ff 35%, white 35%);
+}
+
+/* 🔥 AVATAR */
+.profile-card img {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+
+  display: block;
+  margin: 0 auto 15px auto;
+
+  border: 4px solid white;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+/* 🔥 TEXT */
+.profile-card span {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+/* 🔥 MOBILE PROFILE */
+@media (max-width: 768px) {
+  .profile-card {
+    margin-top: 30px;
+  }
+}

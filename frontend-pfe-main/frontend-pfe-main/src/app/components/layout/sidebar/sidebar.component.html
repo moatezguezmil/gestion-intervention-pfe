@@ -1,0 +1,62 @@
+<!-- 🔥 OVERLAY (mobile) -->
+<div
+  class="overlay"
+  *ngIf="sidebar.isOpen"
+  (click)="closeSidebar()"
+></div>
+
+<!-- ================= SIDEBAR ================= -->
+<div class="sidemenu-area default sidebar" [class.active]="sidebar.isOpen">
+
+  <nav class="sidemenu navbar navbar-expand navbar-light">
+
+    <div class="navbar-collapse collapse">
+      <div class="navbar-nav">
+
+        <ng-container *ngFor="let item of sidebarItems">
+
+          <a
+            *ngIf="item.title"
+            class="nav-link d-flex align-items-center"
+            [routerLink]="item.path"
+            routerLinkActive="active"
+            (click)="closeSidebar()"
+          >
+
+            <!-- ICON -->
+            <span class="icon-wrapper position-relative">
+
+              <i [attr.data-feather]="item.icon" class="icon"></i>
+
+              <!-- 🔔 NOTIFICATION BADGE -->
+              <span
+                *ngIf="item.path === '/notifications' && notificationsCount > 0"
+                class="notification-badge"
+              >
+                {{ notificationsCount > 99 ? '99+' : notificationsCount }}
+              </span>
+
+            </span>
+
+            <!-- TITLE -->
+            <span class="title ms-3">{{ item.title }}</span>
+
+          </a>
+
+        </ng-container>
+
+      </div>
+    </div>
+
+    <!-- 🔥 LOGOUT -->
+    <a
+      class="nav-link fixed-bottom d-flex align-items-center logout-btn"
+      (click)="logout()"
+    >
+      <i data-feather="log-out" class="icon"></i>
+      <span class="title ms-3">Logout</span>
+    </a>
+
+  </nav>
+
+</div>

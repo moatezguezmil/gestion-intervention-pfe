@@ -1,0 +1,78 @@
+<div class="auth-page">
+  <div class="auth-card">
+
+    <!-- LEFT SIDE -->
+    <div class="left-side">
+      <img src="assets/img/Logo.png" class="logo" />
+      <h2 class="brand-title">Plateforme Opérations</h2>
+      <p class="brand-desc">
+        Gestion des interventions, fournisseurs, commande et service interne.
+      </p>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="right-side">
+
+      <h1 class="title">Créer un compte</h1>
+      <p class="subtitle">Inscrivez-vous pour continuer.</p>
+
+      <form (ngSubmit)="onSignup()">
+
+        <!-- NAME -->
+        <div class="field">
+          <label>Nom et prénom</label>
+          <input type="text" [(ngModel)]="name" name="name" required />
+        </div>
+
+        <!-- EMAIL -->
+        <div class="field">
+          <label>Email</label>
+          <input type="email" [(ngModel)]="email" name="email" required />
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="field">
+          <label>Mot de passe</label>
+          <input type="password" [(ngModel)]="password" name="password" required />
+        </div>
+
+        <!-- SEXE -->
+        <div class="field">
+          <label>Sexe</label>
+          <select [(ngModel)]="gender" name="gender">
+            <option value="HOMME">Homme</option>
+            <option value="FEMME">Femme</option>
+          </select>
+        </div>
+
+        <!-- DATE -->
+        <div class="field">
+          <label>Date de naissance</label>
+          <input type="date" [(ngModel)]="birthDate" name="birthDate" />
+        </div>
+
+        <!-- BUTTON -->
+        <button class="btn-primary" [disabled]="loading">
+          {{ loading ? "Création..." : "Créer un compte" }}
+        </button>
+
+        <!-- ✅ SUCCESS -->
+        <p *ngIf="successMessage" class="success-msg">
+          {{ successMessage }}
+        </p>
+
+        <!-- ❌ ERROR -->
+        <p *ngIf="errorMessage" class="error-msg">
+          {{ errorMessage }}
+        </p>
+
+      </form>
+
+      <!-- LOGIN LINK -->
+      <a class="link" routerLink="/auth/signin">
+        Déjà un compte ? Se connecter
+      </a>
+
+    </div>
+  </div>
+</div>

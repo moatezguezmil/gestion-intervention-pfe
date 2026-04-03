@@ -1,0 +1,101 @@
+<div class="main-content-header">
+  <h1>Dashboard</h1>
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <a routerLink="/dashboard-sales">Utilisateur</a>
+    </li>
+    <li class="breadcrumb-item active">
+      <span class="active">Profile</span>
+    </li>
+  </ol>
+</div>
+
+<!-- Vertical Form -->
+<div class="row" *ngIf="account">
+  <div class="col-xl-12">
+    <div class="card mb-30">
+      <div class="card-body">
+
+        <div class="card-header">
+          <h5 class="card-title">
+            Bienvenue {{ account?.name }}
+          </h5>
+        </div>
+
+        <div class="row">
+          <div class="col-xl-3">
+            <img src="assets/img/avatar.png" height="200" width="200" />
+          </div>
+
+          <div class="col-xl-9">
+            <form (ngSubmit)="update()">
+
+              <!-- NAME -->
+              <div class="form-group">
+                <label>Nom et prénom</label>
+                <input
+                  [disabled]="account?.role != 'ADMIN'"
+                  name="name"
+                  [(ngModel)]="account.name"
+                  type="text"
+                  class="form-control"
+                />
+              </div>
+
+              <!-- ROLE -->
+              <div class="form-group">
+                <label>Role :</label>
+                {{ account?.role }}
+              </div>
+
+              <!-- EMAIL -->
+              <div class="form-group">
+                <label>Email address</label>
+                <input
+                  [disabled]="account?.role != 'ADMIN'"
+                  name="email"
+                  [(ngModel)]="account.email"
+                  type="text"
+                  class="form-control"
+                />
+              </div>
+
+              <!-- PASSWORD -->
+              <div class="form-group" *ngIf="account?.role == 'ADMIN'">
+                <label>Changer mot de passe</label>
+                <input
+                  name="password"
+                  [(ngModel)]="account.password"
+                  type="password"
+                  class="form-control"
+                />
+              </div>
+
+              <!-- ALERTS -->
+              <div class="form-group w-100">
+                <span *ngIf="successMsg" class="alert alert-success">
+                  {{ successMsg }}
+                </span>
+                <span *ngIf="errorMsg" class="alert alert-danger">
+                  {{ errorMsg }}
+                </span>
+              </div>
+
+              <!-- BUTTON -->
+              <button
+                *ngIf="account?.role == 'ADMIN'"
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="isSubmitting"
+              >
+                Modifier
+              </button>
+
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

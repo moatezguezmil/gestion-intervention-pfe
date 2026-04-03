@@ -1,0 +1,81 @@
+<!-- AUTH PAGES (login, signup...) -->
+<ng-container *ngIf="isAuthRoute(); else appLayout">
+  <router-outlet></router-outlet>
+</ng-container>
+
+<!-- ================= MAIN APP ================= -->
+<ng-template #appLayout>
+
+  <!-- ================= ADMIN / TECH ================= -->
+  <ng-container *ngIf="role !== 'EMPLOYEE'; else employeeLayout">
+
+    <!-- NAVBAR -->
+    <app-navbar></app-navbar>
+
+    <!-- OVERLAY (mobile sidebar) -->
+    <div
+      class="overlay"
+      *ngIf="sidebar.isOpen"
+      (click)="sidebar.close()">
+    </div>
+
+    <!-- SIDEBAR -->
+    <app-sidebar
+      class="sidebar"
+      [class.active]="sidebar.isOpen">
+    </app-sidebar>
+
+    <!-- MAIN CONTENT 🔥 -->
+    <div class="main-content d-flex flex-column">
+      <router-outlet></router-outlet>
+    </div>
+
+  </ng-container>
+
+  <!-- ================= EMPLOYEE ================= -->
+  <ng-template #employeeLayout>
+
+    <app-navbar></app-navbar>
+
+    <div class="employee-layout">
+
+      <!-- PROFILE CARD -->
+      <div class="profile-card card d-flex flex-column justify-content-center align-items-center">
+
+        <img
+          src="assets/img/avatar.png"
+          class="mb-3"
+          height="120"
+          width="120"
+        />
+
+        <span class="mb-2 text-center">
+          <strong>Nom et prénom :</strong><br>
+          {{ account?.name }}
+        </span>
+
+        <span class="mb-2 text-center">
+          <strong>Email :</strong><br>
+          {{ account?.email }}
+        </span>
+
+      </div>
+
+      <!-- CONTENT 🔥 -->
+      <div class="employee-content">
+        <div class="main-content d-flex flex-column">
+          <router-outlet></router-outlet>
+        </div>
+      </div>
+
+    </div>
+
+  </ng-template>
+
+  <!-- FOOTER -->
+  <app-footer></app-footer>
+
+</ng-template>
+
+<!-- NOTIFICATIONS -->
+<notifier-container></notifier-container>

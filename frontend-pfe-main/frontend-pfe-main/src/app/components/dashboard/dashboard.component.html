@@ -1,0 +1,104 @@
+<!-- ================= HEADER ================= -->
+<div class="main-content-header d-flex align-items-center">
+
+    <!-- زر menu mobile -->
+    <button class="menu-btn d-md-none me-2" (click)="sidebar.toggle()">☰</button>
+
+    <div>
+        <h1>Dashboard</h1>
+
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a routerLink="/dashboard-crm">Dashboard</a>
+            </li>
+            <li class="breadcrumb-item active">
+                <span>{{ account?.role }}</span>
+            </li>
+        </ol>
+    </div>
+
+</div>
+
+
+<!-- ================= STATS CARDS ================= -->
+<div class="row">
+
+    <div class="col-12 col-md-6 col-lg-3 mb-3">
+        <div class="stats-card-two">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p>Informatique</p>
+                    <h3>{{ totalInfo }}</h3>
+                </div>
+                <div class="avatar avatar-blue">
+                    <i class="fa fa-laptop"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-3 mb-3">
+        <div class="stats-card-two">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p>Electrique</p>
+                    <h3>{{ totalElec }}</h3>
+                </div>
+                <div class="avatar avatar-cyan">
+                    <i class="fa fa-battery-half"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-3 mb-3">
+        <div class="stats-card-two">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p>Mecanique</p>
+                    <h3>{{ totalMeca }}</h3>
+                </div>
+                <div class="avatar avatar-gold">
+                    <i class="fa fa-car"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-3 mb-3">
+        <div class="stats-card-two">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p>Plomberie</p>
+                    <h3>{{ totalPlom }}</h3>
+                </div>
+                <div class="avatar avatar-purple">
+                    <i class="fa fa-tint"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- ================= CHARTS ================= -->
+<div class="row">
+
+    <div class="col-12 mb-3">
+        <app-total-sales
+            [dataElec]="dataElec"
+            [dataMeca]="dataMeca"
+            [dataInfo]="dataInfo"
+            [dataPlom]="dataPlom">
+        </app-total-sales>
+    </div>
+
+    <div class="col-12 mb-3">
+        <app-weekly-target
+            [total]="total"
+            [totalByMonth]="totalByMonth">
+        </app-weekly-target>
+    </div>
+
+</div>

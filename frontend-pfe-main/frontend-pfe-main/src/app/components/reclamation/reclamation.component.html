@@ -1,0 +1,108 @@
+<div class="auth-page">
+
+  <div class="auth-card">
+
+    <!-- 🔵 LEFT SIDE -->
+    <div class="left-side">
+      <div class="logo-container">
+        <img src="assets/img/Logo.png" class="logo" alt="TAV Airports" />
+      </div>
+
+      <h2 class="brand-title">Plateforme Opérations</h2>
+
+      <p class="brand-desc">
+        Gestion des interventions, fournisseurs, commande
+        et service interne.
+      </p>
+    </div>
+
+    <!-- ⚪ RIGHT SIDE -->
+    <div class="right-side">
+
+      <h1 class="title">Faire une réclamation</h1>
+      <p class="subtitle">Décrivez votre problème.</p>
+
+      <!-- SUCCESS -->
+      <div *ngIf="successMessage" class="alert success-msg">
+        {{ successMessage }}
+      </div>
+
+      <!-- ERROR -->
+      <div *ngIf="errorMessage" class="alert error-msg">
+        {{ errorMessage }}
+      </div>
+
+      <!-- 🔥 IMPORTANT: ngSubmit -->
+      <form (ngSubmit)="submit()">
+
+        <!-- 📷 UPLOAD -->
+        <div class="upload-box" (click)="fileInput.click()">
+          <input
+            type="file"
+            #fileInput
+            hidden
+            multiple
+            accept="image/*"
+            (change)="onFileSelected($event)"
+          />
+
+          <div class="upload-content">
+            <span class="upload-icon">📷</span>
+            <p>
+              {{ imagesPreview.length === 0
+                ? 'Ajouter des images'
+                : imagesPreview.length + ' image(s) sélectionnée(s)' }}
+            </p>
+          </div>
+        </div>
+
+        <!-- 🔥 PREVIEW -->
+        <div class="images-preview" *ngIf="imagesPreview.length > 0">
+          <div
+            class="image-item"
+            *ngFor="let img of imagesPreview; let i = index"
+          >
+            <img [src]="img" />
+            <span class="remove-btn" (click)="removeImage(i)">✖</span>
+          </div>
+        </div>
+
+        <!-- DESCRIPTION -->
+        <div class="field">
+          <label>Description *</label>
+          <textarea
+            [(ngModel)]="description"
+            name="description"
+            required
+            placeholder="Décrivez votre problème..."
+          ></textarea>
+        </div>
+
+        <!-- LIEU -->
+        <div class="field">
+          <label>Lieu</label>
+          <input
+            type="text"
+            [(ngModel)]="lieu"
+            name="lieu"
+            placeholder="Ex: Terminal 1"
+          />
+        </div>
+
+        <!-- BUTTON -->
+        <button
+          type="submit"
+          class="btn-primary"
+          [disabled]="loading || !description"
+        >
+          <span *ngIf="!loading">Envoyer Réclamation</span>
+          <span *ngIf="loading">Envoi...</span>
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>

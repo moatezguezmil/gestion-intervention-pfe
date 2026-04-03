@@ -1,0 +1,95 @@
+<!-- ================= TOP NAVBAR ================= -->
+<nav class="navbar navbar-expand fixed-top top-menu d-flex align-items-center">
+
+    <!-- 🔥 LEFT SIDE -->
+    <div class="d-flex align-items-center">
+
+        <!-- ☰ MENU BUTTON (mobile) -->
+        <button class="menu-btn d-md-none me-2" (click)="sidebar.toggle()">
+            ☰
+        </button>
+
+        <!-- LOGO -->
+        <a class="navbar-brand d-flex align-items-center m-0">
+            <!-- Large logo -->
+            <img
+                src="assets/img/Logo.png"
+                alt="Logo"
+                class="large-logo"
+                height="40"
+            />
+
+            <!-- Small logo -->
+            <img
+                src="assets/img/Logo.png"
+                alt="Small Logo"
+                class="small-logo"
+            />
+        </a>
+    </div>
+
+    <!-- 🔥 RIGHT SIDE -->
+    <div class="collapse navbar-collapse justify-content-end">
+
+        <ul class="navbar-nav right-nav align-items-center">
+
+            <!-- PROFILE -->
+            <li class="nav-item dropdown profile-nav-item">
+
+                <a
+                    class="nav-link dropdown-toggle d-flex align-items-center"
+                    href="#"
+                    role="button"
+                    data-toggle="dropdown"
+                >
+
+                    <div class="menu-profile d-flex align-items-center">
+
+                        <!-- NAME -->
+                        <span class="name me-2" *ngIf="account">
+                            {{ account.name }}
+                        </span>
+
+                        <!-- AVATAR -->
+                        <img
+                            src="assets/img/profile.jpg"
+                            alt="Profile Image"
+                            class="rounded-circle"
+                            width="35"
+                            height="35"
+                        />
+
+                    </div>
+
+                </a>
+
+                <!-- DROPDOWN -->
+                <div class="dropdown-menu dropdown-menu-right">
+
+                    <a
+                        class="dropdown-item d-flex align-items-center"
+                        routerLink="/user-profile"
+                        routerLinkActive="active"
+                    >
+                        <i data-feather="user" class="icon me-2"></i>
+                        Profile
+                    </a>
+
+                    <a
+                        class="dropdown-item d-flex align-items-center"
+                        (click)="logout()"
+                    >
+                        <i data-feather="log-out" class="icon me-2"></i>
+                        Logout
+                    </a>
+
+                </div>
+
+            </li>
+
+        </ul>
+
+    </div>
+
+</nav>
+<!-- ================= END NAVBAR ================= -->
